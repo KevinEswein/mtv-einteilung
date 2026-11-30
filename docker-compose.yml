@@ -1,0 +1,14 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: mtv
+      POSTGRES_PASSWORD: mtv_dev_password
+      POSTGRES_DB: mtv_einteilung
+    ports:
+      - '5432:5432'
+    volumes:
+      - mtv_pg_data:/var/lib/postgresql/data
+volumes:
+  mtv_pg_data:

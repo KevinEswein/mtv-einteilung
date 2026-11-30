@@ -1,0 +1,18 @@
+{
+  "name": "mtv-einteilung",
+  "private": true,
+  "version": "1.0.0",
+  "packageManager": "pnpm@11.21.0",
+  "scripts": {
+    "dev:frontend": "pnpm --filter @mtv-einteilung/frontend dev",
+    "dev:backend": "pnpm --filter @mtv-einteilung/backend dev",
+    "dev": "concurrently -n frontend,backend -c blue,green \"pnpm run dev:frontend\" \"pnpm run dev:backend\"",
+    "build": "pnpm -r run build",
+    "test": "pnpm -r run test",
+    "db:up": "docker compose up -d postgres",
+    "db:migrate": "pnpm --filter @mtv-einteilung/backend run db:migrate"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}
