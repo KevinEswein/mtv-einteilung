@@ -71,7 +71,7 @@ describe('/api/auth', () => {
       role: 'trainer',
       clubName: 'SV Testverein',
     })
-    expect(res.headers['set-cookie']?.[0]).toMatch(/mtv\.sid=/)
+    expect(res.headers['set-cookie']?.[0]).toMatch(/santulan\.sid=/)
   })
 
   it('logs in a member account with the correct role', async () => {

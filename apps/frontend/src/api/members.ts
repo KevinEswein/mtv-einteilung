@@ -1,6 +1,6 @@
 import { apiFetch } from './client'
-import type { Member } from '@mtv-einteilung/shared-types'
-import type { CreateMemberRequest, UpdateMemberRequest } from '@mtv-einteilung/shared-types/dto'
+import type { Member } from '@santulan/shared-types'
+import type { CreateMemberRequest, UpdateMemberRequest } from '@santulan/shared-types/dto'
 
 export function fetchMembers(): Promise<Member[]> {
   return apiFetch<Member[]>('/api/members')

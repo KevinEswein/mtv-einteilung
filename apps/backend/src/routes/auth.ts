@@ -58,7 +58,7 @@ export function createAuthRouter(db: Db): Router {
 
   router.post('/logout', async (req, res) => {
     await destroySession(req)
-    res.clearCookie('mtv.sid')
+    res.clearCookie('santulan.sid')
     res.status(204).end()
   })
 

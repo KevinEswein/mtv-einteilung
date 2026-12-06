@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia'
-import type { Round, TrainingDay } from '@mtv-einteilung/shared-types'
+import type { Round, TrainingDay } from '@santulan/shared-types'
 import {
   confirmRound as apiConfirmRound,
   fetchCurrentTrainingDay,

@@ -55,13 +55,13 @@ Package manager is **pnpm** (pinned via `packageManager` in the root `package.js
 - `pnpm build` — builds every package (`pnpm -r run build`): `vue-tsc -b && vite build` for
   `apps/frontend`, `tsc` for `apps/backend`.
 - `pnpm test` — runs every package's Vitest suite once (`pnpm -r run test`).
-- Frontend-only test run: `pnpm --filter @mtv-einteilung/frontend test`. Single test file:
-  `pnpm --filter @mtv-einteilung/frontend exec vitest run src/stores/__tests__/members.spec.ts`
+- Frontend-only test run: `pnpm --filter @santulan/frontend test`. Single test file:
+  `pnpm --filter @santulan/frontend exec vitest run src/stores/__tests__/members.spec.ts`
   (paths are now relative to `apps/frontend/`, not the repo root).
-- Backend-only test run: `pnpm --filter @mtv-einteilung/backend test` — needs a real, migrated
+- Backend-only test run: `pnpm --filter @santulan/backend test` — needs a real, migrated
   Postgres reachable at `apps/backend/.env`'s `DATABASE_URL` (or `TEST_DATABASE_URL`); see the
   sandbox-limitation note under "Current architecture (Phase A)".
-- `pnpm --filter @mtv-einteilung/frontend run simulate [-- --tolerance=<Punkte>]` — runs the four
+- `pnpm --filter @santulan/frontend run simulate [-- --tolerance=<Punkte>]` — runs the four
   SPEC.md scenarios, 10 rounds each, and prints a fairness table (see "Current architecture
   (Phase 2)" below). Tolerance defaults to `defaultSchedulerConfig.balanceTolerance` (0) if
   omitted.
@@ -121,7 +121,7 @@ Note: every `src/...` path below is relative to `apps/frontend/` since Phase A's
 (e.g. `src/stores/members.ts` now lives at `apps/frontend/src/stores/members.ts`), **except**
 `src/types/index.ts` itself, which moved to `packages/shared-types/src/index.ts` (same content,
 new location — both `apps/frontend` and `apps/backend` import it as
-`@mtv-einteilung/shared-types`). Paths are left unprefixed here to avoid rewriting every
+`@santulan/shared-types`). Paths are left unprefixed here to avoid rewriting every
 reference; see "Current architecture (Phase A)" below for the full new layout.
 
 - `src/types/index.ts` — the data model: `Member`, `TrainingDay` (holds the full-attendee
@@ -322,12 +322,12 @@ reference; see "Current architecture (Phase A)" below for the full new layout.
   `{ id, username, role, clubName }`. Login is `{ username, password }`, **not** email — the user
   explicitly didn't want an email-confirmation flow, and since there's no self-service signup
   anyway, a free-chosen login name needs no verification step a real email address would. `POST
-  /logout` destroys the session + clears the `mtv.sid` cookie. `GET /me` is `requireAuth`-gated
+  /logout` destroys the session + clears the `santulan.sid` cookie. `GET /me` is `requireAuth`-gated
   and re-reads the user/club from the DB (not just the session payload) so a renamed club is
   reflected without re-login.
 - `apps/frontend/src/api/client.ts` — `apiFetch<T>(path, init)`, the one place that calls `fetch`:
   always `credentials: 'include'` (cookies on a cross-origin dev setup, `:5173` → `:3000`) and an
-  `X-Mtv-Client: 1` header (forces a CORS preflight the backend's origin allowlist would reject
+  `X-Santulan-Client: 1` header (forces a CORS preflight the backend's origin allowlist would reject
   for any other origin — the CSRF defense from the plan, no separate token library). Throws
   `ApiError` (carries `status` + the parsed `{ error, message? }` body) on any non-2xx response.
 - `apps/frontend/src/stores/auth.ts` — `useAuthStore`, deliberately **not** `persist: true` (same

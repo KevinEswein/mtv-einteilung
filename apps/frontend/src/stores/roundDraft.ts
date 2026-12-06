@@ -3,7 +3,7 @@ import { useTrainingDayStore } from './trainingDay'
 import { computeAttendanceSplit, type AttendanceSplit } from '@/scheduler/attendance'
 import { scheduleDoubles } from '@/scheduler/scheduleDoubles'
 import type { DoubleCourtProposal, DoublesPlayer } from '@/scheduler/types'
-import type { DoubleCourt, SinglesMatch } from '@mtv-einteilung/shared-types'
+import type { DoubleCourt, SinglesMatch } from '@santulan/shared-types'
 
 type Location =
   | { kind: 'court'; courtIndex: number; team: 'teamA' | 'teamB'; slot: 0 | 1 }

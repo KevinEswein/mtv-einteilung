@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { useTrainingDayStore } from '@/stores/trainingDay'
-import type { Round } from '@mtv-einteilung/shared-types'
+import type { Round } from '@santulan/shared-types'
 import { freshPinia } from '@/test/setupPinia'
 import { resetFakeTrainingDaysApi } from '@/test/fakeTrainingDaysApi'
 

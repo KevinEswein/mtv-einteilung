@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia'
-import type { Member } from '@mtv-einteilung/shared-types'
+import type { Member } from '@santulan/shared-types'
 import { createMember, fetchMembers, updateMember } from '@/api/members'
 
 export const useMembersStore = defineStore('members', {

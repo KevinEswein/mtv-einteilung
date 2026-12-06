@@ -14,7 +14,7 @@ importers:
 
   apps/backend:
     dependencies:
-      '@mtv-einteilung/shared-types':
+      '@santulan/shared-types':
         specifier: workspace:*
         version: link:../../packages/shared-types
       bcrypt:
@@ -84,7 +84,7 @@ importers:
 
   apps/frontend:
     dependencies:
-      '@mtv-einteilung/shared-types':
+      '@santulan/shared-types':
         specifier: workspace:*
         version: link:../../packages/shared-types
       pinia:

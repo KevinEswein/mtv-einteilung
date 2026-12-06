@@ -4,8 +4,8 @@ import type { Db } from '../db/client.js'
 import { members } from '../db/schema.js'
 import { requireAuth } from '../middleware/requireAuth.js'
 import { requireRole } from '../middleware/requireRole.js'
-import type { Member } from '@mtv-einteilung/shared-types'
-import type { CreateMemberRequest, UpdateMemberRequest } from '@mtv-einteilung/shared-types/dto'
+import type { Member } from '@santulan/shared-types'
+import type { CreateMemberRequest, UpdateMemberRequest } from '@santulan/shared-types/dto'
 
 function toMember(row: typeof members.$inferSelect): Member {
   return { id: row.id, name: row.name, archived: row.archived }

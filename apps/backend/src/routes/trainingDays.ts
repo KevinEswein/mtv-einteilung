@@ -4,13 +4,13 @@ import type { Db } from '../db/client.js'
 import { trainingDays, rounds, doubleCourts } from '../db/schema.js'
 import { requireAuth } from '../middleware/requireAuth.js'
 import { requireRole } from '../middleware/requireRole.js'
-import type { DoubleCourt, Round, TrainingDay, TrainingDayStatus } from '@mtv-einteilung/shared-types'
+import type { DoubleCourt, Round, TrainingDay, TrainingDayStatus } from '@santulan/shared-types'
 import type {
   ConfirmRoundRequest,
   SetFieldCountRequest,
   SetStrengthOrderRequest,
   StartTrainingDayRequest,
-} from '@mtv-einteilung/shared-types/dto'
+} from '@santulan/shared-types/dto'
 
 function isUniqueViolation(error: unknown): boolean {
   return typeof error === 'object' && error !== null && (error as { code?: string }).code === '23505'

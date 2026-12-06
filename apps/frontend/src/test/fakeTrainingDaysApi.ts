@@ -3,7 +3,7 @@
  * import('@/test/fakeTrainingDaysApi'))`) — spiegelt die Backend-Verträge (409 bei zweitem
  * laufenden Tag, 404 bei unbekannter/fremder Id), ohne einen echten Server zu brauchen.
  */
-import type { Round, TrainingDay } from '@mtv-einteilung/shared-types'
+import type { Round, TrainingDay } from '@santulan/shared-types'
 import { ApiError } from '@/api/client'
 
 let current: TrainingDay | null = null

@@ -5,8 +5,8 @@ import { createDb } from '../src/db/client.js'
 const TEST_DATABASE_URL =
   process.env.TEST_DATABASE_URL ??
   (process.env.DATABASE_URL
-    ? process.env.DATABASE_URL.replace(/\/[^/]+$/, '/mtv_einteilung_test')
-    : 'postgres://mtv:mtv_dev_password@localhost:5432/mtv_einteilung_test')
+    ? process.env.DATABASE_URL.replace(/\/[^/]+$/, '/santulan_test')
+    : 'postgres://santulan:santulan_dev_password@localhost:5432/santulan_test')
 
 export async function createTestDb() {
   const { db, pool } = createDb(TEST_DATABASE_URL)

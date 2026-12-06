@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { scheduleDoubles } from '@/scheduler/scheduleDoubles'
 import type { DoubleCourtProposal, DoublesPlayer, ScheduleDoublesInput } from '@/scheduler/types'
-import type { Round } from '@mtv-einteilung/shared-types'
+import type { Round } from '@santulan/shared-types'
 
 function players(strengths: Record<string, number>): DoublesPlayer[] {
   return Object.entries(strengths).map(([id, strength]) => ({ id, strength }))

@@ -6,6 +6,6 @@ export default defineConfig({
   out: './drizzle/migrations',
   dialect: 'postgresql',
   dbCredentials: {
-    url: process.env.DATABASE_URL ?? 'postgres://mtv:mtv_dev_password@localhost:5432/mtv_einteilung',
+    url: process.env.DATABASE_URL ?? 'postgres://santulan:santulan_dev_password@localhost:5432/santulan',
   },
 })

@@ -1,7 +1,7 @@
 /**
  * Legt einen neuen Verein an — ohne Login. Trainer- und Member-Login werden danach separat per
  * admin:create-trainer / admin:create-member angelegt (SPEC.md-Registrierungsablauf: 3 Befehle).
- * Nutzung: pnpm --filter @mtv-einteilung/backend run admin:create-club --name <Vereinsname>
+ * Nutzung: pnpm --filter @santulan/backend run admin:create-club --name <Vereinsname>
  */
 import 'dotenv/config'
 import { parseArgs } from 'node:util'

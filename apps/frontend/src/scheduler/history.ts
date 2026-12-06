@@ -1,4 +1,4 @@
-import type { Round } from '@mtv-einteilung/shared-types'
+import type { Round } from '@santulan/shared-types'
 import type { DoubleCourtProposal } from './types'
 
 /**

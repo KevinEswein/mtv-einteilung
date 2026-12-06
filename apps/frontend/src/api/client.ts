@@ -1,4 +1,4 @@
-import type { ApiErrorBody } from '@mtv-einteilung/shared-types/dto'
+import type { ApiErrorBody } from '@santulan/shared-types/dto'
 
 const BASE_URL = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:3000'
 
@@ -19,7 +19,7 @@ export async function apiFetch<T = void>(path: string, init: RequestInit = {}): 
     credentials: 'include',
     headers: {
       'Content-Type': 'application/json',
-      'X-Mtv-Client': '1',
+      'X-Santulan-Client': '1',
       ...init.headers,
     },
   })

@@ -1,5 +1,5 @@
 {
-  "name": "@mtv-einteilung/frontend",
+  "name": "@santulan/frontend",
   "version": "1.0.0",
   "description": "Lokale Single-Page-App zur Einteilung von Badminton-Vereinstraining.",
   "type": "module",
@@ -13,7 +13,7 @@
   },
   "keywords": [],
   "dependencies": {
-    "@mtv-einteilung/shared-types": "workspace:*",
+    "@santulan/shared-types": "workspace:*",
     "pinia": "^4.1.0",
     "pinia-plugin-persistedstate": "^4.7.1",
     "vue": "^3.5.45",

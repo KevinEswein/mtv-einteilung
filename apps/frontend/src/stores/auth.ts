@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia'
-import type { SessionUser } from '@mtv-einteilung/shared-types/dto'
+import type { SessionUser } from '@santulan/shared-types/dto'
 import { apiFetch } from '@/api/client'
 
 export const useAuthStore = defineStore('auth', {

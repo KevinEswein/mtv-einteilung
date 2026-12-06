@@ -1,5 +1,5 @@
 {
-  "name": "@mtv-einteilung/backend",
+  "name": "@santulan/backend",
   "private": true,
   "version": "1.0.0",
   "type": "module",
@@ -17,7 +17,7 @@
     "admin:create-member": "tsx src/scripts/createMember.ts"
   },
   "dependencies": {
-    "@mtv-einteilung/shared-types": "workspace:*",
+    "@santulan/shared-types": "workspace:*",
     "bcrypt": "^5.1.1",
     "connect-pg-simple": "^10.0.0",
     "cors": "^2.8.5",

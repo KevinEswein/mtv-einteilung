@@ -1,6 +1,6 @@
 import { apiFetch } from './client'
-import type { Round, TrainingDay } from '@mtv-einteilung/shared-types'
-import type { ConfirmRoundRequest } from '@mtv-einteilung/shared-types/dto'
+import type { Round, TrainingDay } from '@santulan/shared-types'
+import type { ConfirmRoundRequest } from '@santulan/shared-types/dto'
 
 export function fetchCurrentTrainingDay(): Promise<TrainingDay | null> {
   return apiFetch<TrainingDay | null>('/api/training-days/current')

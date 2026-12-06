@@ -3,8 +3,8 @@
  * import('@/test/fakeMembersApi'))`) — spiegelt die Backend-Verträge (404 bei unbekannter Id),
  * ohne einen echten Server zu brauchen.
  */
-import type { Member } from '@mtv-einteilung/shared-types'
-import type { UpdateMemberRequest } from '@mtv-einteilung/shared-types/dto'
+import type { Member } from '@santulan/shared-types'
+import type { UpdateMemberRequest } from '@santulan/shared-types/dto'
 import { ApiError } from '@/api/client'
 
 let members: Member[] = []

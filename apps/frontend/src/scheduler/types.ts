@@ -1,4 +1,4 @@
-import type { Round } from '@mtv-einteilung/shared-types'
+import type { Round } from '@santulan/shared-types'
 
 /** Ein Doppel-Spieler mit seiner absoluten Stärke (n − Position in der vollen Reihenfolge). */
 export interface DoublesPlayer {

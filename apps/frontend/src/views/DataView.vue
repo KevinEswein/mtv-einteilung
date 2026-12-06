@@ -3,7 +3,7 @@ import { ref } from 'vue'
 import { useMembersStore } from '@/stores/members'
 import { useTrainingDayStore } from '@/stores/trainingDay'
 import { useAuthStore } from '@/stores/auth'
-import type { AppData } from '@mtv-einteilung/shared-types'
+import type { AppData } from '@santulan/shared-types'
 
 const members = useMembersStore()
 const trainingDay = useTrainingDayStore()
@@ -19,7 +19,7 @@ function exportData() {
   const url = URL.createObjectURL(blob)
   const link = document.createElement('a')
   link.href = url
-  link.download = `mtv-einteilung-${new Date().toISOString().slice(0, 10)}.json`
+  link.download = `santulan-${new Date().toISOString().slice(0, 10)}.json`
   link.click()
   URL.revokeObjectURL(url)
 }

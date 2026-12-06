@@ -1,4 +1,4 @@
-# Badminton-Einteilung
+# Santulan
 
 Eine App, die beim Vereinstraining Doppel- und Einzel-Spiele einteilt: Trainer wählen die
 anwesenden Spieler, legen eine Stärken-Reihenfolge fest, und die App teilt jede Runde fair auf die
@@ -49,7 +49,7 @@ Zum Bauen für den produktiven Einsatz (einfach die `apps/frontend/dist/`-Dateie
 oder einem simplen Webserver bereitstellen):
 
 ```bash
-pnpm --filter @mtv-einteilung/frontend build
+pnpm --filter @santulan/frontend build
 ```
 
 ## Backend einzeln starten
@@ -86,19 +86,19 @@ läuft in **3 getrennten Befehlen** (Backend muss laufen bzw. nur die Datenbank 
 
 **1. Verein anlegen:**
 ```bash
-pnpm --filter @mtv-einteilung/backend run admin:create-club \
+pnpm --filter @santulan/backend run admin:create-club \
   --name <Vereinsname>
 ```
 
 **2. Trainer-Login für diesen Verein anlegen:**
 ```bash
-pnpm --filter @mtv-einteilung/backend run admin:create-trainer \
+pnpm --filter @santulan/backend run admin:create-trainer \
   --club-name <Vereinsname> --username <Trainer-Loginname> --password <Trainer-Passwort>
 ```
 
 **3. Member-Login für diesen Verein anlegen** (ein gemeinsamer Login für alle Mitglieder):
 ```bash
-pnpm --filter @mtv-einteilung/backend run admin:create-member \
+pnpm --filter @santulan/backend run admin:create-member \
   --club-name <Vereinsname> --username <Member-Loginname> --password <Member-Passwort>
 ```
 
@@ -107,9 +107,9 @@ ist pro Verein eindeutig (ein zweiter Verein mit demselben Namen wird abgelehnt)
 sind frei wählbare Login-Namen (keine E-Mail-Adresse nötig), z. B.:
 
 ```bash
-pnpm --filter @mtv-einteilung/backend run admin:create-club --name "SV Beispiel"
-pnpm --filter @mtv-einteilung/backend run admin:create-trainer --club-name "SV Beispiel" --username trainer --password geheim123
-pnpm --filter @mtv-einteilung/backend run admin:create-member --club-name "SV Beispiel" --username mitglieder --password geheim456
+pnpm --filter @santulan/backend run admin:create-club --name "SV Beispiel"
+pnpm --filter @santulan/backend run admin:create-trainer --club-name "SV Beispiel" --username trainer --password geheim123
+pnpm --filter @santulan/backend run admin:create-member --club-name "SV Beispiel" --username mitglieder --password geheim456
 ```
 
 Ein zweiter Versuch, für denselben Verein nochmal dieselbe Rolle (Trainer oder Member) anzulegen,
@@ -125,7 +125,7 @@ Member-Logins, Mitglieder, Trainingstage), startet [Drizzle Studio](https://orm.
 — eine Web-Oberfläche zum Durchblättern aller Tabellen, braucht keine zusätzliche Installation:
 
 ```bash
-pnpm --filter @mtv-einteilung/backend run db:studio
+pnpm --filter @santulan/backend run db:studio
 ```
 
 Öffnet eine lokale Oberfläche im Browser mit allen Tabellen (`clubs`, `users` inkl. `role`-Spalte,
@@ -136,8 +136,8 @@ Postgres (siehe "Backend einzeln starten" oben).
 
 ```bash
 pnpm test                                        # alles (Frontend + Backend)
-pnpm --filter @mtv-einteilung/frontend test      # nur Frontend
-pnpm --filter @mtv-einteilung/backend test       # nur Backend, braucht eine laufende, migrierte Postgres
+pnpm --filter @santulan/frontend test      # nur Frontend
+pnpm --filter @santulan/backend test       # nur Backend, braucht eine laufende, migrierte Postgres
 ```
 
 ## Build (alles)

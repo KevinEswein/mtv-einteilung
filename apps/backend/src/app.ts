@@ -22,7 +22,7 @@ export function createApp(db: Db, pool: pg.Pool): express.Express {
     session({
       store: new PgSession({ pool, tableName: 'session', createTableIfMissing: false }),
       secret: env.SESSION_SECRET,
-      name: 'mtv.sid',
+      name: 'santulan.sid',
       resave: false,
       saveUninitialized: false,
       cookie: {
